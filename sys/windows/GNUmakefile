@@ -472,29 +472,8 @@ CLEAN_FILE += $(NHLUAH)
 # Lua level files, dungeon file, quest files
 #===========================================
 
-LUALIST = air Arc-fila Arc-filb Arc-goal Arc-loca Arc-strt \
-	asmodeus astral baalz Bar-fila Bar-filb Bar-goal \
-	Bar-loca Bar-strt bigrm-1 bigrm-10 bigrm-11 bigrm-2 \
-	bigrm-12 bigrm-13 \
-	bigrm-3 bigrm-4 bigrm-5 bigrm-6 bigrm-7 bigrm-8 \
-	bigrm-9 castle Cav-fila Cav-filb Cav-goal Cav-loca \
-	Cav-strt dungeon earth fakewiz1 fakewiz2 fire \
-	Hea-fila Hea-filb Hea-goal Hea-loca Hea-strt hellfill \
-	juiblex Kni-fila Kni-filb Kni-goal Kni-loca Kni-strt \
-	knox medusa-1 medusa-2 medusa-3 medusa-4 minefill \
-	minend-1 minend-2 minend-3 minetn-1 minetn-2 minetn-3 \
-	minetn-4 minetn-5 minetn-6 minetn-7 Mon-fila Mon-filb \
-	Mon-goal Mon-loca Mon-strt nhcore nhlib oracle \
-	orcus Pri-fila Pri-filb Pri-goal Pri-loca Pri-strt \
-	quest Ran-fila Ran-filb Ran-goal Ran-loca Ran-strt \
-	Rog-fila Rog-filb Rog-goal Rog-loca Rog-strt Sam-fila \
-	Sam-filb Sam-goal Sam-loca Sam-strt sanctum soko1-1 \
-	soko1-2 soko2-1 soko2-2 soko3-1 soko3-2 soko4-1 \
-	soko4-2 themerms Tou-fila Tou-filb Tou-goal Tou-loca \
-	Tou-strt tower1 tower2 tower3 Val-fila Val-filb \
-	Val-goal Val-loca Val-strt valley water Wiz-fila \
-	Wiz-filb Wiz-goal Wiz-loca Wiz-strt wizard1 wizard2 \
-	wizard3 tut-1 tut-2
+# Asciiverse: xNetHack's own level files (dat/*.lua), not NetHack's list
+LUALIST = $(sort $(basename $(notdir $(wildcard $(DAT)/*.lua))))
 
 LUAFILES = $(addprefix $(DAT)/, $(addsuffix .lua, $(LUALIST)))
 
@@ -1038,6 +1017,8 @@ $(DLBLST): $(LUAFILES) | $(DAT_CLEAN) $(DAT_NOCLEAN)
 	echo engrave >> $(DLBLST)
 	echo epitaph >> $(DLBLST)
 	echo bogusmon >> $(DLBLST)
+	echo shirts >> $(DLBLST)
+	echo usagehlp >> $(DLBLST)
 	echo tribute >> $(DLBLST)
 	cd $(DAT) ; ls -1 *.lua >> $(DLBLST)
 
@@ -1388,7 +1369,7 @@ TARGET_CPU = x86
 endif
 endif
 
-PKGFILES = nethackrc.template Guidebook.txt license NetHack.exe NetHack.txt \
+PKGFILES = xnethackrc.template Guidebook.txt license NetHack.exe NetHack.txt \
 	NetHackW.exe opthelp nhdat$(NHV) record symbols sysconf.template $(notdir $(LUADLL))
 
 FILESTOZIP = $(addprefix $(GAMEDIR)/, $(PKGFILES))
@@ -1477,7 +1458,7 @@ all: package
 
 TO_BINARY = $(GAMEDIR)/NetHack.exe $(RTARGETS) $(GAMEDIRDLLS) \
 	     $(addprefix $(GAMEDIR)/, \
-	     $(addsuffix .template, sysconf nethackrc symbols) \
+	     $(addsuffix .template, sysconf xnethackrc symbols) \
 	     Guidebook.txt NetHack.txt license opthelp record)
 
 ifeq "$(HAVE_SOUNDLIB)" "Y"
@@ -1515,7 +1496,7 @@ endif
 $(GAMEDIR)/symbols.template: $(DAT)/symbols
 	cp $< $@
 
-$(GAMEDIR)/NetHack.txt: $(DOC)/nethack.txt
+$(GAMEDIR)/NetHack.txt: $(DOC)/xnethack.txt
 	cp $< $@
 
 $(GAMEDIR)/record:
