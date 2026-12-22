@@ -68,26 +68,20 @@ All of these are guarded by `#ifdef AV_PATHS`, defined only by
   of six takes.
 - `.gitignore`: `out/` and `dist/`.
 
-## Windows (x64 and ARM64, since v10.0-av.3)
-
-- NetHack's Windows console port (`sys/windows`, the tty interface on
-  the Win32 console), built with its `sys/windows/GNUmakefile` in MSYS2:
-  UCRT64 with gcc on `windows-2025` for x64, CLANGARM64 with clang on
-  `windows-11-arm` for ARM64 (`asciiverse/build-windows.sh`). No GUI, no
-  curses, Lua linked in, data in one `nhdat` file. Archives are
-  `xnethack-<target>.zip` with `xnethack.exe` at the top. Saves, bones
-  and the record go to the per-user folders the Windows port uses.
-- `src/pline.c`: includes `<process.h>` on Windows for `_spawnv()` (the
-  message handler); MinGW's headers do not declare it otherwise.
-- The GNUmakefile still names two files as NetHack's, so the script
-  copies `sys/windows/xnethackrc.template` to `nethackrc.template` and
-  `doc/xnethack.txt` to `doc/nethack.txt` before building; the makefile
-  itself is unchanged.
-
 ## Not built
 
 - `recover` (`SELF_RECOVER` does its work), the X11, Qt and Windows GUI
   interfaces and sound libraries.
+- Windows (tried 2026-12-22, not built): NetHack's Windows console port
+  (`sys/windows/GNUmakefile` in MSYS2, UCRT64 gcc on `windows-2025` and
+  CLANGARM64 clang on `windows-11-arm`, as theasciiverse/nethack builds
+  it since v5.0.0-av.3) compiles and links xNetHack's `NetHack.exe` on
+  both, with `<process.h>` added to `src/pline.c` for `_spawnv()`. The
+  data file did not: the makefile is still NetHack's, so it names
+  NetHack's files (`fakewiz1.lua`, `nethackrc.template`,
+  `doc/nethack.txt`) and does not make or pack xNetHack's own `shirts`
+  file. Packing the data the way `sys/unix/Makefile.dat` does is the
+  missing step.
 
 ## Not changed
 
